@@ -1,0 +1,24 @@
+[Unit]
+Description=Smart Room FastAPI dashboard, MQTT subscriber, AI and lighting
+Wants=mosquitto.service
+After=mosquitto.service
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=exec
+User=pi
+WorkingDirectory=/home/pi/SmartClass
+Environment=SMARTROOM_DB_PATH=/home/pi/SmartClass/phase2/data/smartroom.db
+EnvironmentFile=-/etc/default/smartroom-backend
+ExecStartPre=/home/pi/SmartClass/.venv-backend-ai/bin/python -B /home/pi/SmartClass/phase2/deployment/systemd/check.py guard backend
+ExecStart=/home/pi/SmartClass/.venv-backend-ai/bin/python -u -m uvicorn phase2.backend.main:app --host 0.0.0.0 --port 8000 --workers 1 --lifespan on
+Restart=always
+RestartSec=5s
+KillSignal=SIGTERM
+TimeoutStopSec=60s
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

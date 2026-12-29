@@ -1,0 +1,25 @@
+[Unit]
+Description=Smart Room sensor publisher (GPIO and SPI to local MQTT)
+Wants=mosquitto.service
+After=mosquitto.service smartroom-backend.service
+StartLimitIntervalSec=120
+StartLimitBurst=5
+
+[Service]
+Type=exec
+User=pi
+SupplementaryGroups=gpio spi
+WorkingDirectory=/home/pi/SmartClass
+ExecStartPre=/home/pi/SmartClass/.venv/bin/python -B /home/pi/SmartClass/phase2/deployment/systemd/check.py guard publisher
+ExecStart=/home/pi/SmartClass/.venv/bin/python -u /home/pi/SmartClass/phase2/sensors/sensor_publisher.py
+Restart=always
+RestartSec=5s
+# Match Ctrl+C and let the publisher release its sensor drivers first.
+KillSignal=SIGINT
+KillMode=mixed
+TimeoutStopSec=30s
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

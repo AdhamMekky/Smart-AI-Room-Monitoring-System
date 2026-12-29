@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" preserveAspectRatio="xMaxYMax meet" fill="none">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#8edbdc"/><stop offset="1" stop-color="#f1ffed"/>
+    </linearGradient>
+    <linearGradient id="wood" x2="0" y2="1">
+      <stop stop-color="#f1b880"/><stop offset="1" stop-color="#ce875e"/>
+    </linearGradient>
+    <linearGradient id="shade" x2="0.8" y2="0.6">
+      <stop stop-color="#1e9e8c"/><stop offset="1" stop-color="#097367"/>
+    </linearGradient>
+    <linearGradient id="light" x2=".3" y2="1">
+      <stop stop-color="#fff9bf" stop-opacity=".9"/><stop offset="1" stop-color="#fffbe2" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="window"><rect x="255" y="-16" width="242" height="162" rx="3"/></clipPath>
+    <path id="leaf" d="M0 0Q-17-38 0-65Q20-31 0 0Z"/>
+  </defs>
+  <path fill="#8bcec0" opacity=".33" d="M269 0h228v149H269zM210 193h288v27H210z"/>
+  <rect x="247" y="-20" width="258" height="168" rx="4" fill="#fcfff5"/>
+  <g clip-path="url(#window)">
+    <path fill="url(#sky)" d="M250-12h250v160H250z"/>
+    <circle fill="#fff2b6" cx="437" cy="48" r="24"/>
+    <path fill="white" opacity=".8" d="M263 65q1-8 15-8c6-18 35-20 42 0q17-2 20 8zm126-34q2-6 10-6c4-10 14-10 20 0q12-1 14 6z"/>
+    <path fill="#8dd2be" d="M251 94q66-48 128 0 59-40 124-21v88H251Z"/>
+    <path fill="#57b4a2" d="M249 110q86-45 139 0t118-19v57H249Z"/>
+    <path fill="#389887" d="m253 140 12-58 13 58 9-31 8 31h166l10-44 8 44 12-65 13 65v9H251Z"/>
+    <path stroke="#fff" stroke-width="17" opacity=".16" d="M336-15 246 110M490-28 371 149"/>
+    <path stroke="#fffef4" stroke-width="7" d="M375-4v160M250 88h255"/>
+    <path stroke="#c4e6d8" stroke-width="2" d="M379-4v152M250 92h255"/>
+    <path stroke="#f7ffff" d="M469 2v44" stroke-width="2"/>
+    <circle cx="469" cy="48" r="3" fill="#fffcf0"/>
+  </g>
+  <path fill="#9ccfc0" d="M241 148h277v9H241z"/>
+  <rect x="236" y="142" width="279" height="9" rx="2" fill="#fffff5"/>
+  <path fill="#ffffeb" opacity=".35" d="m247 0-142 220H28L213 0z"/>
+  <!-- Pendant and warm light -->
+  <path d="M182 1v45" stroke="#347164" stroke-width="3"/>
+  <path d="m155 79-55 107h170L210 79Z" fill="url(#light)"/>
+  <rect x="175" y="41" width="14" height="24" rx="4" fill="#e9a250"/>
+  <circle cx="182" cy="79" r="10" fill="#fff5bf"/>
+  <path d="M148 79a34 29 0 0 1 68 0z" fill="url(#shade)"/>
+  <path d="M148 79q34-5 68 0-32 9-68 0" fill="#075852"/>
+  <path d="M155 73q6-13 14-15" stroke="#7ad4b3" stroke-width="3" stroke-linecap="round"/>
+  <!-- Clock -->
+  <circle cx="561" cy="63" r="30" fill="#194e46" opacity=".11"/>
+  <circle cx="558" cy="60" r="28" fill="#f9fff5" stroke="#327f73" stroke-width="4"/>
+  <path d="M558 36v4m0 40v4m-24-24h4m40 0h4" stroke="#89baad" stroke-width="2"/>
+  <path d="M545 51l13 9 9-15" stroke="#224b46" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="558" cy="60" r="3" fill="#f6a04a"/>
+  <!-- Desk with books, laptop and mug -->
+  <path fill="#9f6246" d="M142 192h13v30h-13zm321 0h13v30h-13z"/>
+  <rect x="122" y="182" width="380" height="14" rx="3" fill="url(#wood)"/>
+  <rect x="122" y="182" width="380" height="4" rx="2" fill="#ffd59c"/>
+  <rect x="148" y="170" width="82" height="12" rx="2" fill="#0d756f"/>
+  <path d="M151 173h67v6h-67z" fill="#fffaeb"/>
+  <rect x="158" y="160" width="79" height="10" rx="2" fill="#ffb65c"/>
+  <rect x="155" y="149" width="68" height="11" rx="2" fill="#399c8c"/>
+  <path d="M166 150v9m5-9v9m54 2v8" stroke="#fff0cf" stroke-width="3"/>
+  <g stroke="#387773" stroke-linecap="round" stroke-width="3">
+    <path d="m246 159-5-27m10 28 5-31"/>
+    <path d="M249 157v-31" stroke="#e68f46"/>
+  </g>
+  <path d="M237 155h24l-3 27h-18z" fill="#fffaf0"/>
+  <rect x="282" y="104" width="130" height="76" rx="5" fill="#204444"/>
+  <rect x="286" y="108" width="122" height="68" rx="2" fill="#a3e5d2"/>
+  <circle cx="377" cy="132" r="11" fill="#fff2b5"/>
+  <path d="M286 134q32-16 59 10 24 15 63-13v45H286Z" fill="#4cb4a6"/>
+  <path d="M286 162q32-26 62-6t60-4v24H286Z" fill="#237a72"/>
+  <path d="M272 176h151l-6 6H278Z" fill="#436962"/>
+  <path d="M449 161q19-4 14 9-3 6-14 4" stroke="#e3984b" stroke-width="4"/>
+  <path d="M427 156h26v19q0 7-7 7h-12q-7 0-7-7Z" fill="#ffc465"/>
+  <path d="M433 147c-6-7 5-8 1-15m9 16c-5-5 5-9 1-12" stroke="#fffefa" stroke-width="3" stroke-linecap="round"/>
+  <!-- Chair and plants -->
+  <path d="M261 220v-32q0-20 22-20h56q22 0 22 20v32Z" fill="#155e5a"/>
+  <path d="M255 220v-30q0-21 21-21h54q22 0 22 21v30Z" fill="url(#shade)"/>
+  <path d="M265 194q1-15 15-15h47" stroke="#60bea7" stroke-width="2" stroke-linecap="round"/>
+  <g transform="translate(552 182)">
+    <path d="M0 0 -17-66M2 0l20-59m-21 63 3-81" stroke="#196656" stroke-width="3"/>
+    <use href="#leaf" fill="#1b9074" transform="translate(3 -19) rotate(8) scale(1.3 1.17)"/>
+    <use href="#leaf" fill="#4caa79" transform="translate(-5 -16) rotate(-29) scale(1.18 1.06)"/>
+    <use href="#leaf" fill="#2e9f7c" transform="translate(9 -17) rotate(40) scale(1.22 1.13)"/>
+    <use href="#leaf" fill="#086f61" transform="rotate(-56) scale(1.25 1.12)"/>
+    <use href="#leaf" fill="#0a7766" transform="rotate(57) scale(1.3 1.13)"/>
+    <use href="#leaf" fill="#73bc77" transform="rotate(-13) scale(1.1 .96)"/>
+    <path d="M-29-7h58l-9 50h-40Z" fill="#db895e"/>
+    <path d="M-24-7h39L9 43h-27Z" fill="#f09f70"/>
+    <rect x="-32" y="-11" width="64" height="10" rx="3" fill="#ffbb85"/>
+  </g>
+</svg>

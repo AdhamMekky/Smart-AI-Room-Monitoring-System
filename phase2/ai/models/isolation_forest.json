@@ -1,0 +1,105 @@
+{
+  "estimator": "sklearn.ensemble.IsolationForest",
+  "model_sha256": "7e241a79cc2e1adeff8e91386b45de783632c79408024629ce8f66639d1436b1",
+  "feature_order": [
+    "temperature",
+    "humidity",
+    "motion"
+  ],
+  "units": [
+    "Celsius",
+    "percent RH",
+    "any PIR activity over five minutes (0/1)"
+  ],
+  "parameters": {
+    "bootstrap": false,
+    "contamination": 0.01,
+    "max_features": 1.0,
+    "max_samples": "auto",
+    "n_estimators": 100,
+    "n_jobs": 1,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "max_samples_resolved": 256,
+  "offset": -0.6563700606105269,
+  "anomaly_score": "Negative decision_function. Positive means anomaly. Zero is normal.",
+  "training": {
+    "source": "https://zenodo.org/records/11573783",
+    "file": "datasets/processed/train.csv",
+    "split": "Earliest 80% per room, rounded down. No shuffling or scaling.",
+    "rows": 24244,
+    "rooms": {
+      "Room_A": {
+        "rows": 19084,
+        "first": "2023-09-12 09:05:00+00:00",
+        "last": "2023-11-29 21:10:00+00:00"
+      },
+      "Room_B": {
+        "rows": 5160,
+        "first": "2023-11-24 00:00:00+00:00",
+        "last": "2023-12-14 22:50:00+00:00"
+      }
+    },
+    "sha256": "d7508d9544a9a2a69f156b0482cb08538c9ee546c15f47051ba198f7168315fb",
+    "metadata_sha256": "743f2579f668291476fd72032d7a285d6cb6948af3885d2b8b8a05456dfba9af",
+    "ranges": {
+      "temperature": [
+        19.3,
+        27.7
+      ],
+      "humidity": [
+        15.0,
+        64.0
+      ],
+      "motion": [
+        0.0,
+        1.0
+      ]
+    },
+    "motion_positive": 3108
+  },
+  "training_threshold_comparison": {
+    "auto": {
+      "offset": -0.5,
+      "flagged": 7403,
+      "flagged_with_motion": 3108,
+      "fraction": 0.30535390199637025
+    },
+    "0.005": {
+      "offset": -0.6703944421174108,
+      "flagged": 114,
+      "flagged_with_motion": 87,
+      "fraction": 0.004702194357366771
+    },
+    "0.01": {
+      "offset": -0.6563700606105269,
+      "flagged": 240,
+      "flagged_with_motion": 204,
+      "fraction": 0.009899356541824781
+    },
+    "0.02": {
+      "offset": -0.6389429470707035,
+      "flagged": 484,
+      "flagged_with_motion": 404,
+      "fraction": 0.019963702359346643
+    },
+    "0.05": {
+      "offset": -0.6163614806142037,
+      "flagged": 1210,
+      "flagged_with_motion": 1003,
+      "fraction": 0.0499092558983666
+    }
+  },
+  "selection": "Largest tested fixed fraction below three flagged windows per 288 training windows. Provisional alert budget, no anomaly labels.",
+  "python": "3.14.0",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "dependencies": {
+    "scikit-learn": "1.8.0",
+    "numpy": "2.3.5",
+    "scipy": "1.16.3",
+    "joblib": "1.5.3",
+    "threadpoolctl": "3.6.0"
+  }
+}

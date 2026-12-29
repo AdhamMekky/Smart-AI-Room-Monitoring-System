@@ -1,0 +1,67 @@
+#lighting { margin-top:32px; font-variant-numeric:tabular-nums }
+#lighting .heading,.light-health,.light-top,.light-band,.light-times,#light-archive summary,#light-notice { display:flex; align-items:center; gap:10px; flex-wrap:wrap }
+.light-health,.light-top,.light-times,.light-band { font-size:13px; color:var(--soft) }
+.light-grid { display:grid; grid-template-columns:minmax(0,36%) 1fr; gap:clamp(18px,3vw,44px); padding:16px }
+#light-verdict { --tone:var(--soft); padding:22px 24px; display:grid; align-content:center; gap:8px; background:var(--muted); border-radius:12px }
+#light-verdict[data-state=normal] { --tone:var(--active); background:var(--positive) }
+#light-verdict:is([data-state=dark_pending],[data-state=bright_pending]) { --tone:var(--warn); background:var(--warm) }
+#light-verdict:is([data-state=too_dark],[data-state=too_bright]) { --tone:var(--bad); background:var(--bad-bg) }
+#light-verdict .eyebrow,#light-label { color:var(--tone) }
+#light-label { font-size:clamp(22px,2vw,29px); line-height:1.16; letter-spacing:-.035em }
+#light-reason,#light-progress { font-size:13px }
+#light-progress progress { display:block; width:100%; height:8px; margin-top:4px; accent-color:var(--tone) }
+.light-detail { align-self:center; padding:6px 16px 6px 0; min-width:0 }
+.light-band,.light-top,#light-notice { justify-content:space-between }
+#light-adc { color:var(--ink); font-size:24px; letter-spacing:-.025em }
+.light-scale { position:relative; height:10px; margin:13px 0; border-radius:6px; background:
+  linear-gradient(to right,#7564bc var(--dark-limit,0%),var(--brand) var(--dark-limit,0%) var(--bright-limit,100%),#eda133 var(--bright-limit,100%)) }
+#light-marker { position:absolute; width:7px; height:22px; top:-6px; transform:translateX(-50%); background:var(--ink); border-radius:6px; border:2px solid var(--panel); box-shadow:0 1px 4px #15293352 }
+.light-scale + .light-band { color:var(--ink); font-weight:650; font-size:14px }
+.light-times { border-top:1px solid var(--line); margin-top:13px; padding-top:10px; gap:4px 18px }
+.light-times span:empty { display:none }
+#light-notice { background:var(--warm); color:var(--warn); padding:12px 20px }
+#light-notice button { text-decoration:underline }
+#light-archive { border-top:1px solid var(--line) }
+#light-archive summary { padding:15px 24px; cursor:pointer; font-weight:620; list-style:none }
+#light-archive summary::-webkit-details-marker { display:none }
+#light-archive summary:hover { background:var(--bg); border-radius:0 0 16px 16px }
+#light-archive .icon { color:var(--brand) }
+#light-archive summary::after { content:""; width:8px; height:8px; border:solid var(--soft); border-width:0 2px 2px 0; transform:rotate(45deg); margin:-4px 4px 0 8px }
+#light-archive[open] summary::after { transform:rotate(225deg); margin-top:4px }
+#light-count { margin-left:auto; font-size:13px; font-weight:550; color:var(--soft) }
+.light-log { max-height:330px; overflow:auto; border-radius:0 0 16px 16px }
+.light-log th { position:sticky; top:0; background:var(--muted) }
+.light-log :is(th,td) { padding:12px 20px; font-size:13px; display:table-cell }
+#light-rows td:nth-child(2) { font-weight:650 }
+#light-rows [data-event=activated] td:nth-child(2) { color:var(--bad) }
+#light-rows [data-event=recovered] td:nth-child(2) { color:var(--active) }
+#light-empty { padding:16px 24px; color:var(--soft) }
+@media(max-width:1000px) {
+  .bar { gap:14px }
+  nav { gap:13px }
+  .light-grid { gap:16px; padding:12px }
+  .light-detail { padding-right:6px }
+  #light-verdict { padding:18px }
+}
+@media(max-width:850px) {
+  html { scroll-padding-top:118px }
+  .bar { flex-wrap:wrap; gap:0; height:auto; padding-top:12px }
+  nav { width:100%; order:3; height:46px; justify-content:space-around }
+  .light-grid { grid-template-columns:1fr }
+  #lighting { margin-top:24px }
+  .light-detail { padding:0 6px 5px }
+  .light-health { font-size:12px }
+  .light-log :is(table,tbody) { display:block }
+  .light-log thead { position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden }
+  #light-rows tr { display:grid; grid-template-columns:1fr auto; gap:5px 10px; padding:12px 16px; border-top:1px solid var(--line) }
+  #light-rows td { display:block; padding:0; border:none }
+  #light-rows td:nth-child(4)::after { content:" ADC" }
+  #light-rows td:last-child { grid-column:1/-1; color:var(--soft) }
+}
+@media(max-width:560px) {
+  nav { gap:4px; justify-content:space-between }
+  nav a { font-size:clamp(11px,3vw,13px) }
+  #light-archive summary { padding:12px; gap:6px; font-size:14px }
+  .light-band, .light-scale + .light-band,.light-top,.light-times { font-size:12px }
+  #light-adc { font-size:21px }
+}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Smart AI Room Monitoring System</title>
+  <link rel="icon" href="/assets/room.svg">
+  <link rel="stylesheet" href="/assets/dashboard.css">
+  <link rel="stylesheet" href="/assets/analysis.css">
+  <link rel="stylesheet" href="/assets/light.css">
+  <link rel="stylesheet" href="/assets/notifications.css">
+  <script type="module" src="/assets/notifications.js"></script>
+  <script type="module" src="/assets/dashboard.js"></script>
+  <script type="module" src="/assets/analysis.js"></script>
+  <script type="module" src="/assets/light.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="thermometer" viewBox="0 0 24 24"><path d="M9 13.7V5a3 3 0 0 1 6 0v8.7a5 5 0 1 1-6 0Z"/><path d="M12 10v7m6-11h2m-2 4h1"/><circle cx="12" cy="17.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="drop" viewBox="0 0 24 24"><path d="M12 2C10 6 4.5 10 4.5 14.5a7.5 7.5 0 0 0 15 0C19.5 10 14 6 12 2Z"/><path d="M8 14.5a4 4 0 0 0 3 3.7"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></symbol>
+    <symbol id="motion" viewBox="0 0 24 24"><circle cx="14" cy="4" r="2"/><path d="m5 12 2-4 4.5-1 4 4H20m-8.5-4-2 7 5.5 2.5 1.5 5.5M9.5 14 7 19H3"/></symbol>
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3M9 9h6v6H9z"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9.1 9.1 0 1 0 20.8 14Z"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="archive" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10A9 9 0 1 1 5 18M12 7v5l3 2"/></symbol>
+    <symbol id="sound-off" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5"/></symbol>
+    <symbol id="sound-on" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#overview"><img src="/assets/room.svg" width="38" height="38" alt="">Smart Room</a>
+      <nav aria-label="Dashboard">
+        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#analysis">AI analysis</a>
+        <a href="#lighting">Light rules</a>
+        <a href="#history">History</a>
+        <a href="#sensors">Sensors</a>
+      </nav>
+      <div class="controls">
+        <span id="connection" class="badge" role="status">Connecting</span>
+        <button id="alert-sound" type="button" aria-pressed="false" aria-label="Enable Alert Sound" title="Enable Alert Sound">
+          <svg class="icon" aria-hidden="true"><use href="#sound-off"/></svg>
+          <span>Enable Alert Sound</span>
+        </button>
+        <button id="theme" aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg class="icon"><use href="#moon"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <aside id="notifications" aria-label="Room notifications" aria-live="polite" aria-relevant="additions"></aside>
+  <template id="toast-template">
+    <article class="toast" aria-atomic="true">
+      <div class="toast-symbol"><svg class="icon" aria-hidden="true"><use/></svg></div>
+      <div class="toast-content"><h3></h3><p></p><time></time></div>
+      <button type="button" aria-label="Dismiss notification"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </article>
+  </template>
+  <main class="wrap">
+    <section id="overview" aria-labelledby="heading">
+      <div class="hero">
+        <div class="eyebrow"><svg class="icon"><use href="#chip"/></svg>Raspberry Pi 4</div>
+        <h1 id="heading">Room overview</h1>
+        <div class="time"><svg class="icon"><use href="#clock"/></svg><span id="last-label">Last reading</span><time id="last">Loading…</time></div>
+      </div>
+      <noscript>Please enable JavaScript to view room readings.</noscript>
+      <div id="notice" role="status" hidden><span></span><button type="button">Retry</button></div>
+      <div class="cards" id="cards"></div>
+    </section>
+    <section id="analysis" aria-labelledby="ai-heading">
+      <div class="heading">
+        <h2 id="ai-heading">AI room analysis</h2>
+        <div class="ai-health" role="status">
+          <span id="ai-model">Model pending</span>
+          <span id="ai-worker">Worker pending</span>
+          <span id="ai-connection" class="badge">Connecting AI</span>
+        </div>
+      </div>
+      <div class="panel ai-panel">
+        <div class="ai-grid">
+          <div id="ai-verdict" data-state="waiting" role="status">
+            <div class="eyebrow">Isolation Forest</div>
+            <div class="ai-title"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><h3 id="ai-label">Connecting…</h3></div>
+            <div class="ai-score-line">Anomaly score <strong id="ai-score">—</strong></div>
+            <p id="ai-explanation"></p>
+          </div>
+          <div class="ai-detail">
+            <div class="ai-window-head">
+              <h3>Latest five-minute window</h3>
+              <button id="ai-zone" type="button" aria-label="Show AI times in UTC" aria-pressed="false" title="Switch AI times to UTC">Local time</button>
+            </div>
+            <div id="ai-window">Waiting for a complete window</div>
+            <dl class="ai-features">
+              <div class="temperature"><dt><svg class="icon"><use href="#thermometer"/></svg>Temperature</dt><dd id="ai-temp">—</dd></div>
+              <div class="humidity"><dt><svg class="icon"><use href="#drop"/></svg>Humidity</dt><dd id="ai-rh">—</dd></div>
+              <div class="motion"><dt><svg class="icon"><use href="#motion"/></svg>Motion</dt><dd id="ai-motion">—</dd></div>
+            </dl>
+            <div id="ai-quality"></div>
+            <div id="ai-created"></div>
+          </div>
+        </div>
+        <div id="ai-notice" role="status" hidden><span></span><button type="button">Retry</button></div>
+        <details id="ai-archive">
+          <summary><svg class="icon" aria-hidden="true"><use href="#archive"/></svg>AI prediction history<span id="ai-count"></span></summary>
+          <div class="ai-tools">
+            <label><input type="checkbox" id="ai-filter"> Historical anomalies only</label>
+            <span id="ai-history-label"></span>
+            <button id="ai-more" type="button" hidden>Load up to 500 windows</button>
+          </div>
+          <div class="ai-scroll" role="region" aria-label="Historical AI results" tabindex="0">
+            <table>
+              <thead><tr><th>Window</th><th>Historical result</th><th>Score</th><th>Temp.</th><th>Humidity</th><th>Motion</th><th>Reason</th></tr></thead>
+              <tbody id="ai-rows"></tbody>
+            </table>
+            <p id="ai-empty">Loading history…</p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="lighting" aria-labelledby="light-heading">
+      <div class="heading">
+        <h2 id="light-heading">Rule-Based Light Analysis</h2>
+        <div class="light-health">
+          <span id="light-mode">Checking schedule…</span>
+          <span class="badge" id="light-sensor">LDR pending</span>
+          <span class="badge" id="light-feed">Connecting</span>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="light-grid">
+          <div id="light-verdict" role="status">
+            <div class="eyebrow"><svg class="icon" aria-hidden="true"><use href="#sun"/></svg>LDR · MCP3008</div>
+            <h3 id="light-label">Checking light…</h3>
+            <p id="light-reason"></p>
+            <div id="light-progress" hidden><span></span><progress aria-label="Continuous observation time"></progress></div>
+          </div>
+          <div class="light-detail">
+            <div class="light-top">
+              <strong id="light-adc">—</strong>
+              <span id="light-timing"></span>
+            </div>
+            <div class="light-scale" aria-hidden="true"><i id="light-marker" hidden></i></div>
+            <div class="light-band"><span id="light-dark"></span><span id="light-bright"></span></div>
+            <div class="light-band"><span id="light-dark-clear"></span><span id="light-bright-clear"></span></div>
+            <div class="light-times"><span id="light-detected"></span><span id="light-recovered"></span></div>
+          </div>
+        </div>
+        <div id="light-notice" role="status" hidden><span></span><button type="button">Retry</button></div>
+        <details id="light-archive">
+          <summary><svg class="icon" aria-hidden="true"><use href="#archive"/></svg>Light alert history<span id="light-count"></span></summary>
+          <div class="light-log">
+            <table aria-label="Recent lighting events">
+              <thead><tr><th>Local time</th><th>Event</th><th>Condition</th><th>ADC</th><th>Reason</th></tr></thead>
+              <tbody id="light-rows"></tbody>
+            </table>
+            <p id="light-empty">Loading light events…</p>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section id="history" aria-labelledby="history-title">
+      <div class="heading">
+        <h2 id="history-title">Reading history</h2>
+        <div class="range" role="group" aria-label="Maximum readings per chart">
+          <button data-count="30" aria-pressed="false">30 readings</button>
+          <button data-count="120" aria-pressed="true">120 readings</button>
+          <button data-count="500" aria-pressed="false">500 readings</button>
+        </div>
+      </div>
+      <div class="charts" id="charts"></div>
+      <div class="chart-note"><span id="sample-count">Loading history…</span><span id="zone"></span></div>
+    </section>
+    <section id="sensors" aria-labelledby="sensors-title">
+      <h2 id="sensors-title">Sensor status</h2>
+      <div class="panel">
+        <table>
+          <thead><tr><th>Sensor</th><th>Measures</th><th>Status</th><th>Last valid reading</th></tr></thead>
+          <tbody id="devices"></tbody>
+        </table>
+      </div>
+    </section>
+    <footer>Smart AI Room Monitoring System</footer>
+  </main>
+</body>
+</html>
